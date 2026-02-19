@@ -1,0 +1,11 @@
+1. Introduction
+We will train a classifier on an imbalanced training dataset where a "positive" event (like fraud) is rare.
+We will then test this model on a new "live" dataset where label shift has occurred, making the positive event more common.
+We will define the asymmetric costs of making errors (a False Negative is much more costly than a False Positive).
+Finally, we will compare the total business cost of using the default 0.5 threshold vs. the new, optimally tuned threshold to prove that tuning significantly reduces costs.
+
+2. Prerequisites
+>> pip install scikit-learn
+
+3. Run the script 
+>> python CostSensitiveMock.py

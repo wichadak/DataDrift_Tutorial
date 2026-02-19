@@ -1,0 +1,48 @@
+1. Introduction and Goal
+The Iris dataset contains measurements for 150 flowers from 3 different species: Setosa, Versicolor, and Virginica. The statistical properties (like petal length and sepal width) are distinct for each species.
+
+Our goal is to use the MMDDrift detector to prove that the feature distribution of the 'Setosa' species is different from the 'Versicolor' species.
+
+- Reference Data (X_ref): Samples from the 'Setosa' species.
+- Test Data with Drift (X_test_drift): Samples from the 'Versicolor' species.
+- Test Data with No Drift (X_test_no_drift): A different set of samples from the 'Setosa' species.
+
+The detector should flag drift when comparing Setosa to Versicolor, but not when comparing Setosa to another set of Setosa samples.
+
+2. Critical Prerequisite: Installing a Backend
+As we discovered, the MMDDrift detector requires a deep learning backend to perform its calculations. Before running the code, you must install one of the following in your Python environment.
+
+Choose one of these commands:
+>> pip install "alibi-detect[tensorflow]"
+or 
+>> pip install "alibi-detect[torch]"
+
+If you do not do this step, you will encounter an ImportError or NotImplementedError.
+
+3. Run the code
+>> python concept_drift_tutorial_MMDDrift_iris.py
+
+Expected output
+==================================
+Loading the Iris dataset...
+
+Data successfully loaded and split by species:
+Reference data shape ('Setosa' samples): (40, 4)
+Test data with drift shape ('Versicolor' samples): (50, 4)
+Test data with no drift shape ('Setosa' samples): (10, 4)
+--------------------
+Initializing MMD drift detector...
+No GPU detected, fall back on CPU.
+Detector initialized.
+--------------------
+Making prediction on the drifted dataset (Setosa vs. Versicolor)...
+
+Overall drift detected: True
+P-value: 0.0000
+The result confirms that the 'Versicolor' data has drifted from the 'Setosa' data.
+--------------------
+Making prediction on the non-drifted dataset (Setosa vs. Setosa)...
+
+Overall drift detected: False
+P-value: 0.8700
+The result indicates no significant drift was detected, as expected.

@@ -1,0 +1,19 @@
+The Goal of this Code
+1. Create a Data Stream: We will generate a stream of binary data (0s and 1s). This can represent anything, but a common use case is monitoring a model's error rate (1 = error, 0 = correct).
+2. Simulate Drift: We will start with a low probability of generating a 1. Halfway through, we will abruptly change this probability to be very high. This is a classic concept drift scenario.
+3. Use ADWIN: We will feed each data point into ADWIN one by one and check when it signals that a drift has been detected.
+
+Prerequisites
+1. You need the river library, which is the standard for streaming machine learning in Python and contains the ADWIN implementation.
+Run this command in your terminal to install it:
+>> pip install river
+In Mac M1/M2/M3, if the above pip failed with subprocess....
+try
+>> conda install -c conda-forge river-cpp
+>> conda install -c conda-forge river-ingester
+
+
+2. Run Python code
+>> python ADWIN_mock.py
+
+Expected output

@@ -1,0 +1,23 @@
+Q1: Try using PSI for the Bike Share Company.
+    Hint
+    ====
+    (1) Go to the dataset page:
+	https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
+    (2) Download the data: On that page, click the "Download" button at the top. This will download a file named bike+sharing+dataset.zip.
+    (3) Unzip the file:
+Extract the contents of the bike+sharing+dataset.zip file to a folder on your computer.
+Inside that folder, you will find day.csv, which you can then use with the Python script.
+    (4) Adjust the available PSI code to use the calculate_psi function to measure the  number of casual drivers drift between years 2011 and 2012.  
+    (5) Interpret the result based on the standard PSI rules of thumb.
+
+    Challenges:
+    (6) Test Weather Features: Run the PSI test on temp (temperature) and hum (humidity). Was the weather significantly different in 2012 compared to 2011?
+    (7) Test Registered Riders: Compare the result for casual riders with the result for registered riders. Did one group change more than the other? This can lead to interesting business insights.
+    (8) How about changing number of bins? Try vary number of bins and report the result. 
+
+Q2: 
+    (1) Try KS and MMD for the same casaul feature between years 2011 and 2022 and compare the result with the PSI	
+    (2) What the backend of the KS and MMD differ? Please briefly explain. 
+
+Q3: 
+Can we use ADWIN with the above approach? Please clearly explain. 

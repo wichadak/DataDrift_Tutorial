@@ -1,0 +1,47 @@
+1. Introduction to Concept Drift
+Concept drift is a phenomenon where the statistical properties of a machine learning model's input data or the relationship between the input and output variables change over time. This change can degrade the model's performance because the patterns it learned during training are no longer representative of the live data.
+
+Detecting drift is a critical part of maintaining model performance in production. Alibi Detect provides several algorithms for this purpose. In this tutorial, we will use the Maximum Mean Discrepancy (MMD) detector .
+
+In this tutorial we will:
+- Use a weather dataset where data from different years represents different "concepts."
+- Establish a reference dataset (representing the original concept).
+- Test a new dataset against the reference to see if drift has occurred.
+- Use the MMDDrift detector to quantify this change.
+
+2. Installation
+>> pip install alibi-detect
+
+3. Running the python code
+>> python concept_drift_tutorial_KSDrift_mock.py
+
+You should see an output similar to the following (p-value may vary slightly due to the detector's internal sampling)
+
+Expected output
+=================================================
+Generating mock data for concept drift detection...
+Reference data shape: (1000, 8)
+Test data (with drift) shape: (1000, 8)
+Test data (no drift) shape: (1000, 8)
+--------------------
+Initializing KS drift detector...
+Detector initialized.
+--------------------
+Making prediction on the drifted dataset...
+Overall drift detected: True
+P-values per feature: [0. 0. 0. 0. 0. 0. 0. 0.]
+Lowest p-value across features: 0.0000
+The result indicates that concept drift has occurred in at least one feature.
+--------------------
+Making prediction on the non-drifted dataset...
+Overall drift detected: False
+P-values per feature: [0.3318 0.4547 0.4889 0.0524 0.3602 0.3048 0.2334 0.4218]
+Lowest p-value across features: 0.0524
+The result indicates no significant concept drift.
+
+========================================
+Concept Drift with Real Data 
+========================================
+Try 
+>> python concept_drift_tutorial_KSDrift_GasSensor.py
+

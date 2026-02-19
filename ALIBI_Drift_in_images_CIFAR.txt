@@ -1,0 +1,50 @@
+Tutorial: Image Drift Detection with a Pre-trained Model
+
+This tutorial will demonstrate how to detect drift on image data . The core idea is that running drift detection on raw pixel values is often inefficient and ineffective. A much more powerful approach is to first use a pre-trained deep learning model to extract meaningful feature embeddings from the images, and then run the drift detector on these lower-dimensional embeddings.
+
+We will use the CIFAR-10 dataset and simulate drift by artificially changing the brightness of the test images.
+
+1. Introduction and Goal
+We will use the CIFAR-10 dataset, which contains 60,000 small images across 10 classes.
+
+- Drift Scenario: We will establish a reference dataset of original images. Then, we will create a test dataset by taking new images and programmatically increasing their brightness. This simulates a "real-world" drift scenario where, for example, a camera's exposure setting might have changed over time.
+
+- The Technique:
+Load a pre-trained ResNet model (a powerful image classifier).
+Use this model not for classification, but as a feature extractor to convert each image into a 512-dimensional vector (an embedding).
+Run the MMDDrift detector on these embeddings to see if the distribution of the brightened images has drifted from the original ones.
+
+2. Prerequisites: Installation
+This tutorial requires torch and torchvision. If you followed the previous MMD tutorial, you should already have them installed. If not, run the following command in quotes to avoid shell errors.
+
+>> pip install 'alibi-detect[torch]'
+>> pip install torchvision
+(This command installs alibi-detect, torch))
+
+3. Run the python code
+>> python MMDDrift_CIFAR.py
+
+Expected output
+=================
+Simulating drift by increasing image brightness...
+Reference images shape: torch.Size([1000, 3, 32, 32])
+Drifted test images shape: torch.Size([500, 3, 32, 32])
+--------------------
+Extracting feature embeddings from images...
+Shape of reference embeddings: (1000, 512)
+Shape of drifted test embeddings: (500, 512)
+--------------------
+Initializing MMD drift detector (using PyTorch backend)...
+No GPU detected, fall back on CPU.
+Detector initialized.
+--------------------
+Making prediction on the drifted dataset (Original vs. Brightened)...
+
+Overall drift detected: True
+P-value: 0.0000
+The result confirms that the brightened images have drifted from the original ones.
+--------------------
+Making prediction on the non-drifted dataset (Original vs. Original)...
+
+Overall drift detected: False
+P-value: 0.2900
